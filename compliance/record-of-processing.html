@@ -94,7 +94,7 @@ h2{font-weight:800;font-size:clamp(21px,2.2vw,26px);line-height:1.15;margin:0}
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <p class="note"><b>Before this is final:</b> confirm the two items marked "to confirm" (the US transfer certifications, and how long to keep complaint emails), and add each club as a named controller under entry 2 when it signs up. This record is informational and doesn't constitute legal advice.</p>
+    <p class="note"><b>Before this is final:</b> confirm the items marked "to confirm" (the email provider, and how long to keep complaint emails), and add each club as a named controller under entry 2 when it signs up. This record is informational and doesn't constitute legal advice.</p>
   </div>
 </section>
 
@@ -109,7 +109,7 @@ const entries = [
       ['Personal data', 'IP address; country, region and city (looked up on our own server); device type; when they started and were last seen watching.'],
       ['Lawful basis', 'Legitimate interests, Art. 6(1)(f). See the legitimate interests assessment.'],
       ['Recipients', 'The channel’s own administrators (Stats page and exports). Cloudflare, which delivers the Site.'],
-      ['Transfers outside the UK', 'United States, through Cloudflare: UK Extension to the EU-U.S. Data Privacy Framework, with standard clauses as a fallback. <span class="todo">To confirm on the official list.</span>'],
+      ['Transfers outside the UK', 'United States, through Cloudflare: UK Extension to the EU-U.S. Data Privacy Framework (Active, checked 10 December 2026), with standard clauses as a fallback.'],
       ['Retention', 'IP address shortened to its network after 30 days and deleted after 13 months. Location, device type and times kept until an administrator deletes them.'],
       ['Security', 'Stored only on our server; dashboard sign-in required to view; HTTPS throughout; no viewer cookies.'],
     ],
@@ -135,7 +135,7 @@ const entries = [
       ['Personal data', 'Email address; sign-in session.'],
       ['Lawful basis', 'Performance of a contract, Art. 6(1)(b).'],
       ['Recipients', 'Auth0 (Okta), which handles sign-in.'],
-      ['Transfers outside the UK', 'United States, through Auth0: UK Extension to the EU-U.S. Data Privacy Framework, with standard clauses as a fallback. <span class="todo">To confirm on the official list.</span>'],
+      ['Transfers outside the UK', 'United States, through Auth0: UK Extension to the EU-U.S. Data Privacy Framework, under Okta’s entry (Active, checked 10 December 2026), with standard clauses as a fallback.'],
       ['Retention', 'Sign-in sessions expire after 7 days. The account is kept while the administrator uses the Site.'],
       ['Security', 'Passwords handled only by Auth0, never seen by us; session cookie is httpOnly, secure and sameSite.'],
     ],
@@ -150,7 +150,7 @@ const entries = [
       ['Recipients', 'Google (YouTube) and Meta (Facebook), under their own terms.'],
       ['Transfers outside the UK', 'United States, through Google and Meta, under their own terms and safeguards.'],
       ['Retention', 'Credentials deleted when the output is disconnected. Broadcast view counts kept until deleted on the Stats page.'],
-      ['Security', 'Credentials stored only on our server and never sent to any browser.'],
+      ['Security', 'Credentials stored only on our server, encrypted (AES-256-GCM), and never sent to any browser.'],
     ],
   },
   {

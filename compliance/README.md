@@ -10,7 +10,7 @@ Open each file in a browser.
 |---|---|---|
 | `uk-gdpr-check.html` | The UK GDPR check: findings and what's been ticked off | Working list |
 | `legitimate-interests-assessment.html` | Legitimate interests assessment (Art. 6(1)(f)) for viewer statistics, Signed Tokens access checks and watermarks | Needs signing; review December 2027 |
-| `record-of-processing.html` | Record of processing activities (Art. 30) | Draft: three items to confirm |
+| `record-of-processing.html` | Record of processing activities (Art. 30) | Draft: two items to confirm |
 
 The public policies (privacy policy, deleting your data) live in the main repo
 under `backend/src/public/`.
