@@ -65,7 +65,7 @@ h2{font-weight:800;font-size:clamp(21px,2.2vw,26px);line-height:1.15;margin:0}
       </div>
       <div class="ctl">
         <dl>
-          <dt>Controller</dt><dd>Ross Mackenzie, operator of stream.rossmackenzie.co.uk</dd>
+          <dt>Kept by</dt><dd>Ross Mackenzie, operator of stream.rossmackenzie.co.uk: controller for entries 3 to 5, processor for entries 1 and 2</dd>
           <dt>Contact</dt><dd>info@rossmackenzie.co.uk</dd>
           <dt>Data protection officer</dt><dd>None (not required at this scale)</dd>
           <dt>Last reviewed</dt><dd>10 December 2026</dd>
@@ -94,7 +94,7 @@ h2{font-weight:800;font-size:clamp(21px,2.2vw,26px);line-height:1.15;margin:0}
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <p class="note"><b>Before this is final:</b> confirm the items marked "to confirm" (the email provider, and how long to keep complaint emails), and add each club as a named controller under entry 2 when it signs up. This record is informational and doesn't constitute legal advice.</p>
+    <p class="note"><b>Before this is final:</b> confirm how long to keep complaint emails (marked "to confirm"), add each club as a named controller under entry 2 when it signs up, and put a short processor agreement in place with Smithton Church (Art. 28). This record is informational and doesn't constitute legal advice.</p>
   </div>
 </section>
 
@@ -102,12 +102,13 @@ h2{font-weight:800;font-size:clamp(21px,2.2vw,26px);line-height:1.15;margin:0}
 {
 const entries = [
   {
-    name: 'Viewer statistics', role: 'Controller', basis: 'Legitimate interests', kept: 'IP: shortened at 30 days, deleted at 13 months. Rest: until deleted',
+    name: 'Viewer statistics', role: 'Processor for Smithton Church', basis: 'Church\u2019s legitimate interests', kept: 'IP: shortened at 30 days, deleted at 13 months. Rest: until deleted',
     rows: [
+      ['Controller', 'Smithton Church (exempt from the ICO fee), and any other organisation that streams through the Site.'],
       ['Purpose', 'Counting viewers of each stream and showing administrators roughly where they watched from and on what device, to plan and improve streams.'],
       ['People', 'Anyone watching through the embedded player or a public watch link.'],
       ['Personal data', 'IP address; country, region and city (looked up on our own server); device type; when they started and were last seen watching.'],
-      ['Lawful basis', 'Legitimate interests, Art. 6(1)(f). See the legitimate interests assessment.'],
+      ['Lawful basis', 'The church\u2019s legitimate interests, Art. 6(1)(f). See the legitimate interests assessment.'],
       ['Recipients', 'The channel’s own administrators (Stats page and exports). Cloudflare, which delivers the Site.'],
       ['Transfers outside the UK', 'United States, through Cloudflare: UK Extension to the EU-U.S. Data Privacy Framework (Active, checked 10 December 2026), with standard clauses as a fallback.'],
       ['Retention', 'IP address shortened to its network after 30 days and deleted after 13 months. Location, device type and times kept until an administrator deletes them.'],
@@ -160,8 +161,8 @@ const entries = [
       ['People', 'Anyone who emails us.'],
       ['Personal data', 'Name, email address, the request itself, and any details given to find their information.'],
       ['Lawful basis', 'Legal obligation, Art. 6(1)(c): UK GDPR requires us to answer these.'],
-      ['Recipients', 'None. Kept in the contact mailbox.'],
-      ['Transfers outside the UK', 'Depends on the email provider. <span class="todo">To confirm.</span>'],
+      ['Recipients', 'Cloudflare, which runs the email. The organisation whose stream the request is about, when it\u2019s passed on to them.'],
+      ['Transfers outside the UK', 'Cloudflare runs the email, so as entry 1: UK Extension to the EU-U.S. Data Privacy Framework.'],
       ['Retention', '<span class="todo">To confirm:</span> proposed 2 years after the request is closed, to show it was handled.'],
       ['Security', 'Access limited to the mailbox owner.'],
     ],

@@ -9,8 +9,8 @@ Open each file in a browser.
 | File | What it is | Status |
 |---|---|---|
 | `uk-gdpr-check.html` | The UK GDPR check: findings and what's been ticked off | Working list |
-| `legitimate-interests-assessment.html` | Legitimate interests assessment (Art. 6(1)(f)) for viewer statistics, Signed Tokens access checks and watermarks | Needs signing; review December 2027 |
-| `record-of-processing.html` | Record of processing activities (Art. 30) | Draft: two items to confirm |
+| `legitimate-interests-assessment.html` | Legitimate interests assessment (Art. 6(1)(f)) for viewer statistics, Signed Tokens access checks and watermarks | Signed 10 December 2026; Smithton Church to agree; review December 2027 |
+| `record-of-processing.html` | Record of processing activities (Art. 30) | Draft: complaint email retention to confirm |
 
 The public policies (privacy policy, deleting your data) live in the main repo
 under `backend/src/public/`.
