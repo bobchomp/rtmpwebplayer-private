@@ -17,3 +17,9 @@ Open each file in a browser.
 
 The public policies (privacy policy, deleting your data) live in the main repo
 under `backend/src/public/`.
+
+## Word and PDF copies
+
+`word/` and `pdf/` hold a copy of every document, including the two public
+policies (as they'll read once dev goes live). The HTML files are the
+originals: when one changes, the Word and PDF copies need making again.
