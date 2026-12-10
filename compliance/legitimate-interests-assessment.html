@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legitimate Interests Assessment</title>
+<meta name="claude:search" content="A legitimate interests assessment under UK GDPR for a live-streaming web player. It runs the three-part test (purpose, necessity, balancing) for viewer statistics, Signed Tokens access checks and video watermarks, lists the safeguards, and records the conclusion and review date. Laid out like a printed survey record with a pass grid at the top.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a compliance record to keep on file, matching the GDPR check report
+   IDEA a surveyor's record sheet: one grid of tests, then a section per activity
+   PICTURE grid of the three activities against the three tests, each cell a verdict
+   COLOUR land #fbfbf2 ground, ink #13242e, sea #bfe3ee band, pass green, condition brown
+   TYPE Overpass 800 + Overpass
+   LAYOUT laptop: title and conclusion left, test grid right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--quiet:light-dark(#4d5f68,#9fb2ba);--sea:light-dark(#bfe3ee,#16323e);--line:light-dark(#d9dccd,#24404c);--pass:light-dark(#1e7a46,#6fd39a);--cond:light-dark(#a8551b,#e08a4c);--panel:light-dark(#ffffff,#112631)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.top{background:var(--sea);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font-weight:800;font-size:clamp(34px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0 0 6px}
+h3{font-size:17px;margin:22px 0 6px}
+.lede{font-size:18px;max-width:58ch;margin:0 0 14px}
+.meta{font-size:14px;color:var(--quiet);margin:0;max-width:60ch}
+.grid{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.grid table{width:100%;border-collapse:collapse;font-size:14px}
+.grid th{text-align:left;font-weight:600;color:var(--quiet);font-size:13px;padding:6px 6px 8px;border-bottom:2px solid var(--ink)}
+.grid td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.grid td:first-child{font-weight:600}
+.v{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.v::before{content:"\2713";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px}
+.v.p{color:var(--pass)}.v.p::before{background:var(--pass)}
+.v.c{color:var(--cond)}.v.c::before{content:"!";background:var(--cond)}
+.grid .key{font-size:13px;color:var(--quiet);margin:10px 0 0}
+.act{border-top:1px solid var(--line)}
+.act .wrap{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.act .side p{color:var(--quiet);font-size:14px;margin:0 0 10px}
+.act .side .data{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.act h3:first-child{margin-top:0}
+.act p{margin:0 0 10px;max-width:68ch}
+.act ul{margin:0 0 10px;padding-left:20px;max-width:66ch}
+.verdict{display:block;margin-top:14px;padding:12px 16px;border-radius:0 10px 10px 0;background:var(--panel);border-left:4px solid var(--pass);max-width:68ch}
+.verdict.c{border-left-color:var(--cond)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.two ul{padding-left:20px;margin:0}
+.two li{margin-bottom:6px}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin-top:14px}
+.sign div{border-bottom:1px solid var(--ink);padding:22px 0 4px;font-size:14px;color:var(--quiet)}
+.note{border-left:4px solid var(--cond);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;max-width:78ch;font-size:15px;margin:0}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.first,.two,.act .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band top">
+  <div class="wrap first">
+    <div>
+      <h1>Legitimate interests assessment</h1>
+      <p class="lede">Legitimate interests (UK GDPR Art. 6(1)(f)) is an appropriate lawful basis for the RTMP Web Player's viewer statistics, Signed Tokens access checks and watermarks. The watermarks pass only on condition that members are told about them before they watch.</p>
+      <p class="meta">Covers stream.rossmackenzie.co.uk and its embedded player. Assessed 10 December 2026; review by December 2027, or sooner if what the app collects changes. Finding 6 of the UK GDPR check.</p>
+    </div>
+    <aside class="grid" aria-label="Three-part test results">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Activity</th><th>Purpose</th><th>Necessity</th><th>Balance</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#stats">Viewer statistics</a></td><td><span class="v p">Pass</span></td><td><span class="v p">Pass</span></td><td><span class="v p">Pass</span></td></tr>
+            <tr><td><a href="#access">Signed Tokens access checks</a></td><td><span class="v p">Pass</span></td><td><span class="v p">Pass</span></td><td><span class="v p">Pass</span></td></tr>
+            <tr><td><a href="#watermarks">Watermarks</a></td><td><span class="v p">Pass</span></td><td><span class="v p">Pass</span></td><td><span class="v c">If told</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="key">Administrator sign-in and the YouTube and Facebook connections rely on contract (Art. 6(1)(b)), not legitimate interests, so they aren't assessed here.</p>
+    </aside>
+  </div>
+</header>
+
+<section class="band act" id="stats">
+  <div class="wrap">
+    <div class="side">
+      <h2>Viewer statistics</h2>
+      <p>Every channel, website and public link viewers.</p>
+      <div class="data">IP address (shortened after 30 days, deleted after 13 months), country, region and city, device type, start and last-seen times. For Signed Tokens channels, also the viewer ID and match.</div>
+    </div>
+    <div>
+      <h3>Purpose</h3>
+      <p>To know how many people watch each service or match, roughly where from and on what kind of device, so the church (or club) can plan its streaming, report on reach, and spot problems such as a drop in viewers. This is a genuine organisational interest, and the statistics are only seen by the channel's own administrators.</p>
+      <h3>Necessity</h3>
+      <p>A view count needs some way to recognise the same viewer reconnecting during one service, otherwise every dropped connection counts twice. The IP address does that without cookies or sign-in. Location and device type are worked out once, on our own server, when the viewing is recorded. Less intrusive options were taken where they work:</p>
+      <ul>
+        <li>No cookies or browser storage for viewers.</li>
+        <li>No names or contact details asked for.</li>
+        <li>IP addresses shortened after 30 days and deleted after 13 months, once their only real use (the live service) is long over.</li>
+      </ul>
+      <h3>Balance</h3>
+      <p>Viewers would reasonably expect a website to count its audience. The data is low in sensitivity: an approximate location and a device type, never used for advertising, never sold, and not shared beyond the providers named in the privacy policy. Church services may be watched by children or vulnerable people, but nothing is collected that singles anyone out by name. City-level location is kept indefinitely for year-on-year comparison; that is disclosed in the privacy policy, and no longer ties to a connection once the IP address is gone.</p>
+      <span class="verdict"><b>Passes.</b> Legitimate interests applies. Anyone can object by emailing the address in the privacy policy, and their rows can be deleted from the Stats page.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band act" id="access">
+  <div class="wrap">
+    <div class="side">
+      <h2>Signed Tokens access checks</h2>
+      <p>Club channels only.</p>
+      <div class="data">Viewer ID and token from the club's site, a session held in memory (newest device wins), and the viewer's country, looked up from their IP address when they connect and not stored.</div>
+    </div>
+    <div>
+      <h3>Purpose</h3>
+      <p>To let only the members a club allows watch its streams, to stop one pass being shared across several devices at once, and to honour broadcast restrictions such as the 3pm blackout in the UK, Isle of Man, Jersey and Guernsey.</p>
+      <h3>Necessity</h3>
+      <p>Checking a token means reading the viewer ID inside it. Enforcing one device per member means remembering which device is current, and this is held in the server's memory only, never written to disk. Enforcing a country restriction means knowing the viewer's country at the moment they connect; it is checked and discarded.</p>
+      <h3>Balance</h3>
+      <p>Members expect a paid or members-only stream to check who they are, and the checks use the least data that will do. When the player stops someone, it tells them why (another device, expired pass, country) rather than failing silently. Between a club and its own members, contract (Art. 6(1)(b)) may be the better basis, and that is the club's choice as controller.</p>
+      <span class="verdict"><b>Passes.</b> Legitimate interests applies to the checks the player makes on the club's behalf.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band act" id="watermarks">
+  <div class="wrap">
+    <div class="side">
+      <h2>Watermarks</h2>
+      <p>Club channels with the corner mark or invisible code switched on in Settings.</p>
+      <div class="data">The viewer ID shown faintly in the corner. A code number worked out from the viewer ID, drawn as a faint pattern over the picture. Find the viewer reads stills in the administrator's browser and matches them against that channel's viewers.</div>
+    </div>
+    <div>
+      <h3>Purpose</h3>
+      <p>To deter members from re-streaming or recording matches, and to identify the account behind a leaked recording, protecting the club's broadcast rights and income. Preventing and investigating misuse of a service is a recognised legitimate interest.</p>
+      <h3>Necessity</h3>
+      <p>A recording carries nothing else that links it back to an account, so marking the picture is the only effective way to trace a leak. The design keeps the data small:</p>
+      <ul>
+        <li>The code is worked out when needed from a random per-account key, so nothing extra is stored and nobody can work out another member's code.</li>
+        <li>Stills are read in the administrator's browser and never uploaded.</li>
+        <li>Find the viewer only searches viewers of the chosen channel and dates, and is only used when a leak has been found.</li>
+      </ul>
+      <h3>Balance</h3>
+      <p>Being identifiable if your own stream leaks is the whole point, and it's fair as long as members know before they watch. Two risks need handling:</p>
+      <ul>
+        <li><b>Misidentification.</b> A result is evidence to investigate, not proof. Find the viewer separates a confident match from a "probably" and asks for more stills when unsure; clubs should talk to the member before acting.</li>
+        <li><b>The corner mark is visible to others.</b> Anyone in the room, or watching a recording, can see the viewer ID. Clubs should use member numbers, never names or email addresses, as viewer IDs.</li>
+      </ul>
+      <span class="verdict c"><b>Passes, on one condition:</b> members must be told about watermarking, and that leaks can be traced to their account, in the club's privacy notice or terms before they watch. Our privacy policy will describe it too (finding 2).</span>
+    </div>
+  </div>
+</section>
+
+<section class="band act">
+  <div class="wrap two" style="display:grid">
+    <div>
+      <h2>Safeguards</h2>
+      <ul>
+        <li>IP addresses shortened after 30 days and deleted after 13 months.</li>
+        <li>Location looked up on our own server; no third party sees viewers' IPs for it.</li>
+        <li>No viewer cookies, no advertising, no sale of data.</li>
+        <li>Statistics visible only to the channel's administrators.</li>
+        <li>Watermark codes derived, not stored; stills never uploaded.</li>
+        <li>Still to do: the Signed Tokens section of the privacy policy (finding 2), and the member-number guidance on the Documentation page (finding 11).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Clubs using Signed Tokens</h2>
+      <p>A club is the controller of its members' data. This assessment covers what the player does on the club's behalf; each club should record its own assessment, or adopt this one, and cover watermarking in what it tells members. The processor agreement (finding 3) will say so.</p>
+      <h2 style="margin-top:22px">Right to object</h2>
+      <p>Under Art. 21, anyone can object to processing based on legitimate interests. Objections go to the email address in the privacy policy, are answered within one month, and the person's rows are deleted unless there's a compelling reason to keep them (for example, an ongoing investigation into a leaked match).</p>
+    </div>
+  </div>
+</section>
+
+<section class="band act">
+  <div class="wrap">
+    <h2>Sign-off</h2>
+    <div class="sign"><div>Approved by</div><div>Date</div><div>Next review: December 2027</div></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="note"><b>Legal advice disclaimer.</b> This assessment is informational, based on the UK GDPR text and ICO guidance on legitimate interests. It does not constitute legal advice. Before taking on outside clubs as customers, have a qualified data protection lawyer review it.</p>
+  </div>
+</section>

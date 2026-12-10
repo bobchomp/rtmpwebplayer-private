@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK GDPR Check</title>
+<meta name="claude:search" content="A UK GDPR compliance report and tick-off list for a live-streaming web player. It lists the personal data the app holds, twelve findings graded high, medium and low with the article each relates to, what the app already does well, and three priority actions. Laid out like a printed audit with a tally of findings by severity, a findings table and a legal disclaimer.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an audit report to read and pass on
+   IDEA a survey sheet: legend panel, graded findings like map symbols
+   PICTURE tally of the 12 findings as graded cells, beside the three-step route to fix them
+   COLOUR land #fbfbf2 ground, ink #13242e, sea #bfe3ee field, magenta high, contour brown medium, sea blue low
+   TYPE Overpass 800 + Overpass
+   LAYOUT laptop: title and verdict left, tally panel right; phone: title, tally, route stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--quiet:light-dark(#4d5f68,#9fb2ba);--sea:light-dark(#bfe3ee,#16323e);--line:light-dark(#d9dccd,#24404c);--hi:light-dark(#d6127e,#ff5aa8);--md:light-dark(#a8551b,#e08a4c);--lo:light-dark(#2d7f9a,#6cc4de);--panel:light-dark(#ffffff,#112631)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--sea);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.first{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font-weight:800;font-size:clamp(34px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 14px}
+.lede{font-size:18px;max-width:60ch;margin:0 0 14px}
+.scope{color:var(--quiet);font-size:14px;max-width:62ch;margin:0}
+.legend{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.legend h3{font-size:15px;margin:0 0 12px}
+.tally{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.cell{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;text-decoration:none}
+.cell.h{background:var(--hi)}.cell.m{background:var(--md)}.cell.l{background:var(--lo)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-bottom:18px}
+.keys b{font-size:22px;font-weight:800;margin-right:4px}
+.k-h b{color:var(--hi)}.k-m b{color:var(--md)}.k-l b{color:var(--lo)}
+.route{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.route li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.route span{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.route small{display:block;color:var(--quiet);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.roles p{margin:0 0 10px;max-width:64ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--quiet);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-weight:800;white-space:nowrap}
+.sev{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.sev::before{content:"";width:10px;height:10px;border-radius:2px;background:currentColor}
+.sev.h{color:var(--hi)}.sev.m{color:var(--md)}.sev.l{color:var(--lo)}
+.cell.done{background:transparent;color:var(--quiet);box-shadow:inset 0 0 0 2px var(--line)}
+.status{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.status.dev{background:color-mix(in srgb,var(--lo) 18%,transparent);color:var(--lo)}
+.status.live{background:color-mix(in srgb,#1e8a4a 18%,transparent);color:light-dark(#1e6b3a,#7fd6a0)}
+tr.is-done td{color:var(--quiet)}
+tr.is-done td b{text-decoration:line-through;text-decoration-thickness:1px}
+.progress{font-size:14px;color:var(--quiet);font-weight:400}
+.route li.done{color:var(--quiet)}
+.route li.done span{background:var(--lo)}
+.art{white-space:nowrap;font-size:14px;color:var(--quiet)}
+td b{display:block;margin-bottom:2px}
+tr:target td{background:color-mix(in srgb,var(--sea) 60%,transparent)}
+.good{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.good li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px}
+.good b{display:block}
+.note{border-left:4px solid var(--md);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;max-width:78ch;font-size:15px}
+.foot{color:var(--quiet);font-size:13px}
+@media(max-width:860px){.first,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tally{grid-template-columns:repeat(6,minmax(0,1fr))}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--quiet)}}
+</style>
+
+<header class="band top">
+  <div class="wrap first">
+    <div>
+      <h1>UK GDPR check: RTMP Web Player</h1>
+      <p class="lede">The technical side is in reasonable shape. The gaps are mostly paperwork: the privacy policy, a contract for outside clubs, and how long viewer data is kept.</p>
+      <p class="scope">Checked: the dev branch (production plus Signed Tokens), the privacy policy and the data-deletion page, on 8 December 2026. Not checked: the live server's settings, contracts with suppliers, or ICO records.</p>
+    </div>
+    <aside class="legend" aria-label="Findings summary">
+      <h3>12 findings <span class="progress" id="progress"></span></h3>
+      <div class="tally" id="tally"></div>
+      <div class="keys"><span class="k-h"><b>3</b>high</span><span class="k-m"><b>6</b>medium</span><span class="k-l"><b>3</b>low</span></div>
+      <h3>Fix in this order</h3>
+      <ol class="route">
+        <li><span>1</span><div>Update the privacy policy<small>Findings 1, 2, 9 and the transfers part of 7</small></div></li>
+        <li><span>2</span><div>Sign a processor agreement before any outside club uses Signed Tokens<small>Finding 3</small></div></li>
+        <li class="done"><span>&#10003;</span><div>Shorten IP addresses after 30 days and delete them after 13 months<small>Findings 4 and 5: done on dev</small></div></li>
+      </ol>
+    </aside>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap two">
+    <div class="roles">
+      <h2>Who is responsible for the data</h2>
+      <p><b>Smithton Church streams:</b> you (or the church) decide why viewer data is collected, so you are the controller.</p>
+      <p><b>A club using Signed Tokens:</b> the club decides who its members are and why they're tracked, so the club is the controller of its members' data. You're a processor handling it on the club's behalf, which needs a written contract between you (Art. 28).</p>
+      <p><b>Lawful basis:</b> legitimate interests (Art. 6(1)(f)) fits viewer statistics and anti-piracy work, backed by a short written assessment. Contract (Art. 6(1)(b)) fits admin data. None of it needs consent.</p>
+    </div>
+    <div>
+      <h2>Personal data the app holds</h2>
+      <div class="scroll">
+        <table class="stack">
+          <thead><tr><th>Data</th><th>About</th><th>Kept in</th></tr></thead>
+          <tbody id="data"></tbody>
+        </table>
+      </div>
+      <p class="foot">An IP address counts as personal data (Art. 4(1); Recital 30). None of this is special category data (Art. 9).</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Findings</h2>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>#</th><th>Severity</th><th>Article</th><th>Issue</th><th>Recommendation</th></tr></thead>
+        <tbody id="findings"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>What's already done well</h2>
+    <ul class="good" id="good"></ul>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="note"><b>Legal advice disclaimer.</b> This guidance is informational, based on the UK GDPR text and established regulatory guidance. It does not constitute legal advice. For matters with significant compliance risk, especially taking on outside clubs as customers, consult a qualified data protection lawyer.</p>
+  </div>
+</section>
+
+<script>
+{
+const data = [
+  ['IP address, approximate location, device type, watch times', 'Viewers', 'plays.json, Stats page, CSV/Excel/PDF exports'],
+  ['Viewer ID (the club’s member number) and match', 'Club members', 'plays.json, Stats page'],
+  ['Invisible-code number', 'Club members', 'Not stored; worked out from the viewer ID when needed'],
+  ['Viewer ID shown on screen (corner mark)', 'Club members', 'The video picture itself'],
+  ['Email address and sign-in session', 'Administrators', 'Auth0, session file'],
+  ['YouTube and Facebook access credentials', 'Administrators', 'db.json'],
+];
+const findings = [
+  ['h', 'Art. 13', 'The privacy policy leaves out required information.', 'It doesn’t name who is responsible for the data or give the lawful basis, and doesn’t list people’s rights or their right to complain to the ICO.', 'Add a section covering who is responsible, the lawful basis for each use, people’s rights, and how to complain to the ICO.'],
+  ['h', 'Art. 5(1)(a), 13', 'Signed Tokens isn’t in the privacy policy.', 'Members’ IDs and matches are recorded, a code tying recordings to them is added, their ID is shown on screen and their country is checked. The policy mentions none of it.', 'Add a Signed Tokens section, and tell clubs their own members’ privacy notice must cover watermarking and tracing leaked recordings.'],
+  ['h', 'Art. 28', 'No contract with clubs.', 'A club using Signed Tokens has you process its members’ data on its behalf, which needs a written processor agreement.', 'Write a short data processing agreement or terms of service before any club other than Smithton goes live.'],
+  ['m', 'Art. 5(1)(e)', 'Viewer data is kept forever.', 'The policy says it’s kept until an administrator deletes it, and nothing deletes it automatically.', 'Set a retention period (for example 13 months), have the server delete older rows, and put the period in the policy.', 'dev', 'IP addresses are now deleted after 13 months; location, device and times are kept by choice. The privacy policy says so.'],
+  ['m', 'Art. 5(1)(c), 25', 'Full IP addresses are kept and exported.', 'Location is worked out when the play is recorded, so the full address isn’t needed afterwards.', 'Shorten or remove IPs after a short time (for example 30 days), and leave them out of exports unless asked for.', 'dev', 'IP addresses are now shortened after 30 days (81.2.69.142 becomes 81.2.69.0).'],
+  ['m', 'Art. 6(1)(f), 5(2)', 'No written legitimate interests assessment.', 'Covers viewer statistics, newest-device-wins sessions and the watermarks.', 'Write a one-page assessment. The watermarks are the part most worth justifying.', 'live', 'Written: see the Legitimate interests assessment page. All three activities pass; the watermarks on condition that members are told first. Sign and date it to finish.'],
+  ['m', 'Art. 44–46', 'US transfers aren’t explained.', 'Cloudflare and Auth0 are US companies. The policy names them but not how data sent to the US is protected.', 'Check both are certified under the UK Extension to the EU–US Data Privacy Framework, or rely on the UK clauses in their contracts. Mention transfers in the policy.', 'dev', 'Cloudflare and Okta (Auth0) both say they are certified under the UK Extension; the privacy policy now says so. Confirm both on the official Data Privacy Framework list before this reaches production.'],
+  ['m', 'Art. 30', 'No record of processing activities.', 'Small organisations are often exempt, but not when processing is regular, as viewer statistics are.', 'Write a simple one-page record. The data table above is most of it.'],
+  ['m', 'DUAA 2025', 'No complaints process.', 'The Data (Use and Access) Act 2025 makes controllers handle complaints themselves. Check the commencement date: this may not be in force yet.', 'Add a line: “If you’re unhappy with how we’ve handled your data, email us; we’ll acknowledge within 30 days.”'],
+  ['l', 'Art. 32', 'Credentials are stored unencrypted.', 'YouTube and Facebook credentials and signing secrets sit in db.json. They stay on the server and never reach browsers.', 'Consider encrypting them with a key held in an environment variable, and protect server backups.'],
+  ['l', 'Art. 5(1)(f)', 'The corner mark shows a member’s ID on screen.', 'Anyone in the room or in a recording can see it.', 'Fine if members are told. Clubs should use member numbers rather than names or emails, and the Documentation page should say so.'],
+  ['l', 'Charges Regs 2018', 'ICO data protection fee.', 'A controller usually has to pay the annual fee. Not-for-profit bodies such as churches are often exempt.', 'Use the ICO’s self-assessment tool to check.'],
+];
+const good = [
+  ['No cookies for viewers', 'The player sets none, so the UK cookie rules (PECR) don’t require a banner. The admin cookie is httpOnly, sameSite=lax and secure over HTTPS.'],
+  ['Location looked up locally', 'The lookup database is on your own server, so IP addresses aren’t sent to a third party.'],
+  ['Google and Facebook done carefully', 'Only the permissions needed are requested, credentials never reach browsers, and the data-deletion page is clear.'],
+  ['No visitor access logs', 'The web server (Caddy) isn’t set up to keep a log of visitors’ IP addresses.'],
+  ['Watermark codes can’t be guessed', 'They come from a random per-account key, and Find the viewer reads recordings in the browser, so stills are never uploaded.'],
+  ['Country checked, not saved', 'Country blocking checks the viewer’s country when they connect and doesn’t store it.'],
+];
+const label = { h: 'High', m: 'Medium', l: 'Low' };
+// Ticked off as each is sorted: 'dev' (done on dev) or 'live' (in production).
+const statusText = { dev: 'Done on dev', live: 'Done' };
+const doneCount = findings.filter((f) => f[5]).length;
+document.getElementById('progress').textContent = doneCount ? '\u00b7 ' + doneCount + ' ticked off' : '';
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+document.getElementById('tally').innerHTML = findings.map((f, i) => `<a class="cell ${f[0]}${f[5] ? ' done' : ''}" href="#f${i + 1}" aria-label="Finding ${i + 1}, ${label[f[0]]}${f[5] ? ', ' + statusText[f[5]] : ''}">${f[5] ? '\u2713' : i + 1}</a>`).join('');
+document.getElementById('data').innerHTML = data.map((d) => `<tr><td data-l="Data">${esc(d[0])}</td><td data-l="About">${esc(d[1])}</td><td data-l="Kept in">${esc(d[2])}</td></tr>`).join('');
+document.getElementById('findings').innerHTML = findings.map((f, i) => `<tr id="f${i + 1}"${f[5] ? ' class="is-done"' : ''}><td class="n" data-l="Finding">${f[5] ? '\u2713 ' : ''}${i + 1}</td><td><span class="sev ${f[0]}">${label[f[0]]}</span></td><td class="art" data-l="Article">${esc(f[1])}</td><td data-l="Issue"><b>${esc(f[2])}</b>${esc(f[3])}</td><td data-l="Recommendation">${esc(f[4])}${f[5] ? `<br><span class="status ${f[5]}">${statusText[f[5]]}</span> ${esc(f[6] || '')}` : ''}</td></tr>`).join('');
+document.getElementById('good').innerHTML = good.map((g) => `<li><b>${esc(g[0])}</b>${esc(g[1])}</li>`).join('');
+}
+</script>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record of Processing</title>
+<meta name="claude:search" content="A draft record of processing activities under UK GDPR Article 30 for a live-streaming web player. It lists each processing activity with its purpose, people and data involved, lawful basis, recipients, international transfers, retention and security. Laid out like a printed register with an overview grid and one entry card per activity.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a register kept on file, matching the GDPR check and assessment pages
+   IDEA a surveyor's register: an overview grid, then one numbered entry per activity
+   PICTURE overview grid of the five activities: role, basis, retention
+   COLOUR land #fbfbf2 ground, ink #13242e, sea #bfe3ee band, brown for draft notes
+   TYPE Overpass 800 + Overpass
+   LAYOUT laptop: title left, controller details right, grid full width below; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--quiet:light-dark(#4d5f68,#9fb2ba);--sea:light-dark(#bfe3ee,#16323e);--line:light-dark(#d9dccd,#24404c);--cond:light-dark(#a8551b,#e08a4c);--panel:light-dark(#ffffff,#112631);--chip:light-dark(#e4f2f6,#1b3a47)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--sea);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-bottom:28px}
+h1{font-weight:800;font-size:clamp(34px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:800;font-size:clamp(21px,2.2vw,26px);line-height:1.15;margin:0}
+.lede{font-size:18px;max-width:58ch;margin:0 0 12px}
+.draft{display:inline-block;background:var(--cond);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px}
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:15px}
+.ctl dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0}
+.ctl dt{color:var(--quiet);font-size:14px}
+.ctl dd{margin:0}
+.scroll{overflow-x:auto}
+.overview{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 14px}
+.overview table{width:100%;border-collapse:collapse;font-size:14.5px}
+.overview th{text-align:left;font-size:13px;font-weight:600;color:var(--quiet);padding:10px 8px;border-bottom:2px solid var(--ink)}
+.overview td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.overview tr:last-child td{border-bottom:0}
+.overview td:first-child{font-weight:800;white-space:nowrap}
+.chip{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600;white-space:nowrap}
+.entries{display:grid;gap:18px}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.entry header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:12px}
+.entry .no{font-weight:800;font-size:15px;color:var(--quiet)}
+.entry dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:0;margin:0}
+.entry dt,.entry dd{padding:9px 0;border-top:1px solid var(--line);margin:0}
+.entry dt{color:var(--quiet);font-size:14px;padding-right:16px}
+.entry dd{font-size:15px}
+.todo{color:var(--cond);font-weight:600}
+.note{border-left:4px solid var(--cond);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;max-width:80ch;font-size:15px;margin:0}
+.sec{margin:0 0 14px}
+.sec-sub{color:var(--quiet);font-size:15px;margin:4px 0 16px;max-width:70ch}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.entry dl{grid-template-columns:minmax(0,1fr)}.entry dt{border-top:1px solid var(--line);padding-bottom:0}.entry dd{border-top:0;padding-top:2px}.overview table{font-size:13px}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="draft">Draft for review</span>
+        <h1>Record of processing activities</h1>
+        <p class="lede">What the RTMP Web Player does with personal information, kept as UK GDPR Article 30 requires. Finding 8 of the UK GDPR check.</p>
+      </div>
+      <div class="ctl">
+        <dl>
+          <dt>Controller</dt><dd>Ross Mackenzie, operator of stream.rossmackenzie.co.uk</dd>
+          <dt>Contact</dt><dd>info@rossmackenzie.co.uk</dd>
+          <dt>Data protection officer</dt><dd>None (not required at this scale)</dd>
+          <dt>Last reviewed</dt><dd>10 December 2026</dd>
+          <dt>Next review</dt><dd>December 2027, or when the app changes what it collects</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="overview">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>#</th><th>Activity</th><th>Our role</th><th>Lawful basis</th><th>Kept for</th></tr></thead>
+          <tbody id="overview"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="sec">Entries</h2>
+    <p class="sec-sub">One entry per activity, with the details Article 30(1) asks for. Entry 2 is kept as a processor, under Article 30(2), for each club that uses Signed Tokens.</p>
+    <div class="entries" id="entries"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="note"><b>Before this is final:</b> confirm the two items marked "to confirm" (the US transfer certifications, and how long to keep complaint emails), and add each club as a named controller under entry 2 when it signs up. This record is informational and doesn't constitute legal advice.</p>
+  </div>
+</section>
+
+<script>
+{
+const entries = [
+  {
+    name: 'Viewer statistics', role: 'Controller', basis: 'Legitimate interests', kept: 'IP: shortened at 30 days, deleted at 13 months. Rest: until deleted',
+    rows: [
+      ['Purpose', 'Counting viewers of each stream and showing administrators roughly where they watched from and on what device, to plan and improve streams.'],
+      ['People', 'Anyone watching through the embedded player or a public watch link.'],
+      ['Personal data', 'IP address; country, region and city (looked up on our own server); device type; when they started and were last seen watching.'],
+      ['Lawful basis', 'Legitimate interests, Art. 6(1)(f). See the legitimate interests assessment.'],
+      ['Recipients', 'The channel’s own administrators (Stats page and exports). Cloudflare, which delivers the Site.'],
+      ['Transfers outside the UK', 'United States, through Cloudflare: UK Extension to the EU-U.S. Data Privacy Framework, with standard clauses as a fallback. <span class="todo">To confirm on the official list.</span>'],
+      ['Retention', 'IP address shortened to its network after 30 days and deleted after 13 months. Location, device type and times kept until an administrator deletes them.'],
+      ['Security', 'Stored only on our server; dashboard sign-in required to view; HTTPS throughout; no viewer cookies.'],
+    ],
+  },
+  {
+    name: 'Signed Tokens viewers', role: 'Processor for each club', basis: 'Set by the club', kept: 'As entry 1; sessions in memory only',
+    rows: [
+      ['Controller', 'Each club that uses Signed Tokens, named here when it signs up. None yet.'],
+      ['Purpose', 'On the club’s instructions: letting in only the members its site approves, one device per member, country restrictions, viewer statistics per match, and watermarking to trace leaked recordings.'],
+      ['People', 'The club’s members who watch its streams.'],
+      ['Personal data', 'Viewer ID (the club’s member number) and match name; the statistics in entry 1; which device is current (held in server memory only); country at the moment of connecting (not stored); the watermark code (worked out when needed, not stored).'],
+      ['Recipients', 'The club’s administrators. Cloudflare, which delivers the Site.'],
+      ['Transfers outside the UK', 'As entry 1.'],
+      ['Retention', 'As entry 1. Device sessions last at most 13 hours and are lost on restart.'],
+      ['Security', 'As entry 1, plus signed tokens checked on every request, links that only work inside the club’s own site, and a per-account key for watermark codes.'],
+    ],
+  },
+  {
+    name: 'Administrator accounts', role: 'Controller', basis: 'Contract', kept: 'Sign-in: 7 days. Account: while active',
+    rows: [
+      ['Purpose', 'Letting authorised administrators sign in and keeping each account’s channels and data separate.'],
+      ['People', 'Administrators of channels on the Site.'],
+      ['Personal data', 'Email address; sign-in session.'],
+      ['Lawful basis', 'Performance of a contract, Art. 6(1)(b).'],
+      ['Recipients', 'Auth0 (Okta), which handles sign-in.'],
+      ['Transfers outside the UK', 'United States, through Auth0: UK Extension to the EU-U.S. Data Privacy Framework, with standard clauses as a fallback. <span class="todo">To confirm on the official list.</span>'],
+      ['Retention', 'Sign-in sessions expire after 7 days. The account is kept while the administrator uses the Site.'],
+      ['Security', 'Passwords handled only by Auth0, never seen by us; session cookie is httpOnly, secure and sameSite.'],
+    ],
+  },
+  {
+    name: 'YouTube and Facebook connections', role: 'Controller', basis: 'Contract', kept: 'Until disconnected',
+    rows: [
+      ['Purpose', 'Publishing an administrator’s streams to their own YouTube channel or Facebook Page, and showing view counts on their Stats page.'],
+      ['People', 'Administrators who connect a YouTube channel or Facebook Page.'],
+      ['Personal data', 'Access credentials; channel or Page name and ID; each broadcast’s title, date and view counts (totals and by country, no viewer details).'],
+      ['Lawful basis', 'Performance of a contract, Art. 6(1)(b).'],
+      ['Recipients', 'Google (YouTube) and Meta (Facebook), under their own terms.'],
+      ['Transfers outside the UK', 'United States, through Google and Meta, under their own terms and safeguards.'],
+      ['Retention', 'Credentials deleted when the output is disconnected. Broadcast view counts kept until deleted on the Stats page.'],
+      ['Security', 'Credentials stored only on our server and never sent to any browser.'],
+    ],
+  },
+  {
+    name: 'Rights requests and complaints', role: 'Controller', basis: 'Legal obligation', kept: 'Proposed: 2 years',
+    rows: [
+      ['Purpose', 'Answering requests to see, correct or delete information, objections, and complaints.'],
+      ['People', 'Anyone who emails us.'],
+      ['Personal data', 'Name, email address, the request itself, and any details given to find their information.'],
+      ['Lawful basis', 'Legal obligation, Art. 6(1)(c): UK GDPR requires us to answer these.'],
+      ['Recipients', 'None. Kept in the contact mailbox.'],
+      ['Transfers outside the UK', 'Depends on the email provider. <span class="todo">To confirm.</span>'],
+      ['Retention', '<span class="todo">To confirm:</span> proposed 2 years after the request is closed, to show it was handled.'],
+      ['Security', 'Access limited to the mailbox owner.'],
+    ],
+  },
+];
+const ov = document.getElementById('overview');
+ov.innerHTML = entries.map((e, i) => `<tr><td>${i + 1}</td><td><a href="#e${i + 1}">${e.name}</a></td><td><span class="chip">${e.role}</span></td><td>${e.basis}</td><td>${e.kept}</td></tr>`).join('');
+document.getElementById('entries').innerHTML = entries.map((e, i) => `<article class="entry" id="e${i + 1}"><header><span class="no">Entry ${i + 1}</span><h2>${e.name}</h2><span class="chip">${e.role}</span></header><dl>${e.rows.map((r) => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></article>`).join('');
+}
+</script>

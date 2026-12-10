@@ -1,0 +1,16 @@
+# Compliance records
+
+Internal UK GDPR records for the RTMP Web Player (stream.rossmackenzie.co.uk).
+They're kept here, not in the public `rtmpwebplayer` repo, because they're for
+the operator and the ICO on request, not for the public.
+
+Open each file in a browser.
+
+| File | What it is | Status |
+|---|---|---|
+| `uk-gdpr-check.html` | The UK GDPR check: findings and what's been ticked off | Working list |
+| `legitimate-interests-assessment.html` | Legitimate interests assessment (Art. 6(1)(f)) for viewer statistics, Signed Tokens access checks and watermarks | Needs signing; review December 2027 |
+| `record-of-processing.html` | Record of processing activities (Art. 30) | Draft: three items to confirm |
+
+The public policies (privacy policy, deleting your data) live in the main repo
+under `backend/src/public/`.
