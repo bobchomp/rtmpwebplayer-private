@@ -61,7 +61,7 @@ h2{font-weight:800;font-size:clamp(21px,2.2vw,26px);line-height:1.15;margin:0}
       <div>
         <span class="draft">Kept on file</span>
         <h1>Record of processing activities</h1>
-        <p class="lede">What the RTMP Web Player does with personal information, kept as UK GDPR Article 30 requires. Finding 8 of the UK GDPR check.</p>
+        <p class="lede">What the RTMP Web Player does with personal information, kept as UK GDPR Article 30 requires.</p>
       </div>
       <div class="ctl">
         <dl>
@@ -102,14 +102,14 @@ h2{font-weight:800;font-size:clamp(21px,2.2vw,26px);line-height:1.15;margin:0}
 {
 const entries = [
   {
-    name: 'Viewer statistics', role: 'Processor for Smithton Church', basis: 'Church\u2019s legitimate interests', kept: 'IP: shortened at 30 days, deleted at 13 months. Rest: until deleted',
+    name: 'Viewer statistics', role: 'Processor for Smithton Church', basis: 'Church\'s legitimate interests', kept: 'IP: shortened at 30 days, deleted at 13 months. Rest: until deleted',
     rows: [
       ['Controller', 'Smithton Church (exempt from the ICO fee), and any other organisation that streams through the Site.'],
       ['Purpose', 'Counting viewers of each stream and showing administrators roughly where they watched from and on what device, to plan and improve streams.'],
       ['People', 'Anyone watching through the embedded player or a public watch link.'],
       ['Personal data', 'IP address; country, region and city (looked up on our own server); device type; when they started and were last seen watching.'],
-      ['Lawful basis', 'The church\u2019s legitimate interests, Art. 6(1)(f). See the legitimate interests assessment.'],
-      ['Recipients', 'The channel’s own administrators (Stats page and exports). Cloudflare, which delivers the Site.'],
+      ['Lawful basis', 'The church\'s legitimate interests, Art. 6(1)(f). See the legitimate interests assessment.'],
+      ['Recipients', 'The channel\'s own administrators (Stats page and exports). Cloudflare, which delivers the Site.'],
       ['Transfers outside the UK', 'United States, through Cloudflare: UK Extension to the EU-U.S. Data Privacy Framework (Active, checked 10 December 2026), with standard clauses as a fallback.'],
       ['Retention', 'IP address shortened to its network after 30 days and deleted after 13 months. Location, device type and times kept until an administrator deletes them.'],
       ['Security', 'Stored only on our server; dashboard sign-in required to view; HTTPS throughout; no viewer cookies.'],
@@ -119,24 +119,24 @@ const entries = [
     name: 'Signed Tokens viewers', role: 'Processor for each club', basis: 'Set by the club', kept: 'As entry 1; sessions in memory only',
     rows: [
       ['Controller', 'Each club that uses Signed Tokens, named here when it signs up. None yet.'],
-      ['Purpose', 'On the club’s instructions: letting in only the members its site approves, one device per member, country restrictions, viewer statistics per match, and watermarking to trace leaked recordings.'],
-      ['People', 'The club’s members who watch its streams.'],
-      ['Personal data', 'Viewer ID (the club’s member number) and match name; the statistics in entry 1; which device is current (held in server memory only); country at the moment of connecting (not stored); the watermark code (worked out when needed, not stored).'],
-      ['Recipients', 'The club’s administrators. Cloudflare, which delivers the Site.'],
+      ['Purpose', 'On the club\'s instructions: letting in only the members its site approves, one device per member, country restrictions, viewer statistics per match, and watermarking to trace leaked recordings.'],
+      ['People', 'The club\'s members who watch its streams.'],
+      ['Personal data', 'Viewer ID (the club\'s member number) and match name; the statistics in entry 1; which device is current (held in server memory only); country at the moment of connecting (not stored); the watermark code (worked out when needed, not stored).'],
+      ['Recipients', 'The club\'s administrators. Cloudflare, which delivers the Site.'],
       ['Transfers outside the UK', 'As entry 1.'],
       ['Retention', 'As entry 1. Device sessions last at most 13 hours and are lost on restart.'],
-      ['Security', 'As entry 1, plus signed tokens checked on every request, links that only work inside the club’s own site, and a per-account key for watermark codes.'],
+      ['Security', 'As entry 1, plus signed tokens checked on every request, links that only work inside the club\'s own site, and a per-account key for watermark codes.'],
     ],
   },
   {
     name: 'Administrator accounts', role: 'Controller', basis: 'Contract', kept: 'Sign-in: 7 days. Account: while active',
     rows: [
-      ['Purpose', 'Letting authorised administrators sign in and keeping each account’s channels and data separate.'],
+      ['Purpose', 'Letting authorised administrators sign in and keeping each account\'s channels and data separate.'],
       ['People', 'Administrators of channels on the Site.'],
       ['Personal data', 'Email address; sign-in session.'],
       ['Lawful basis', 'Performance of a contract, Art. 6(1)(b).'],
       ['Recipients', 'Auth0 (Okta), which handles sign-in.'],
-      ['Transfers outside the UK', 'United States, through Auth0: UK Extension to the EU-U.S. Data Privacy Framework, under Okta’s entry (Active, checked 10 December 2026), with standard clauses as a fallback.'],
+      ['Transfers outside the UK', 'United States, through Auth0: UK Extension to the EU-U.S. Data Privacy Framework, under Okta\'s entry (Active, checked 10 December 2026), with standard clauses as a fallback.'],
       ['Retention', 'Sign-in sessions expire after 7 days. The account is kept while the administrator uses the Site.'],
       ['Security', 'Passwords handled only by Auth0, never seen by us; session cookie is httpOnly, secure and sameSite.'],
     ],
@@ -144,9 +144,9 @@ const entries = [
   {
     name: 'YouTube and Facebook connections', role: 'Controller', basis: 'Contract', kept: 'Until disconnected',
     rows: [
-      ['Purpose', 'Publishing an administrator’s streams to their own YouTube channel or Facebook Page, and showing view counts on their Stats page.'],
+      ['Purpose', 'Publishing an administrator\'s streams to their own YouTube channel or Facebook Page, and showing view counts on their Stats page.'],
       ['People', 'Administrators who connect a YouTube channel or Facebook Page.'],
-      ['Personal data', 'Access credentials; channel or Page name and ID; each broadcast’s title, date and view counts (totals and by country, no viewer details).'],
+      ['Personal data', 'Access credentials; channel or Page name and ID; each broadcast\'s title, date and view counts (totals and by country, no viewer details).'],
       ['Lawful basis', 'Performance of a contract, Art. 6(1)(b).'],
       ['Recipients', 'Google (YouTube) and Meta (Facebook), under their own terms.'],
       ['Transfers outside the UK', 'United States, through Google and Meta, under their own terms and safeguards.'],
@@ -161,7 +161,7 @@ const entries = [
       ['People', 'Anyone who emails us.'],
       ['Personal data', 'Name, email address, the request itself, and any details given to find their information.'],
       ['Lawful basis', 'Legal obligation, Art. 6(1)(c): UK GDPR requires us to answer these.'],
-      ['Recipients', 'Cloudflare, which receives the email and forwards it to Gmail (Google), where it is kept. The organisation whose stream the request is about, when it\u2019s passed on to them.'],
+      ['Recipients', 'Cloudflare, which receives the email and forwards it to Gmail (Google), where it is kept. The organisation whose stream the request is about, when it\'s passed on to them.'],
       ['Transfers outside the UK', 'United States: Cloudflare (UK Extension to the EU-U.S. Data Privacy Framework, as entry 1) and Google (Gmail), which also relies on the UK Extension.'],
       ['Retention', '2 years after the request or complaint is closed, to show it was handled, then deleted.'],
       ['Security', 'Access limited to the mailbox owner; the Gmail account should have two-step verification on.'],
