@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorter Processing Agreement</title>
+<meta name="claude:search" content="The shorter data processing agreement under UK GDPR Article 28 between the operator of a live-streaming web player and an organisation that streams publicly through it, such as a church, without members-only streams. Numbered clauses cover instructions, confidentiality, security, sub-processors, rights requests, breaches, deletion and audits, with schedules for the processing details, security measures and sub-processors, and a signature block. Laid out as a printed contract.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a short contract to print, sign and keep, same family as the GDPR pages
+   IDEA a printed agreement: parties panel, numbered clauses, schedules, signature lines
+   PICTURE the parties panel: who's who, with blanks to fill and the two roles side by side
+   COLOUR land #fbfbf2 ground, ink #13242e, sea #bfe3ee band, brown for blanks and draft notes
+   TYPE Overpass 800 + Overpass
+   LAYOUT laptop: title left, parties right; clauses in one 72ch column; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--quiet:light-dark(#4d5f68,#9fb2ba);--sea:light-dark(#bfe3ee,#16323e);--line:light-dark(#d9dccd,#24404c);--cond:light-dark(#a8551b,#e08a4c);--panel:light-dark(#ffffff,#112631)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 Overpass,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{background:var(--sea);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font-weight:800;font-size:clamp(34px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 12px}
+.lede{font-size:18px;max-width:52ch;margin:0 0 10px}
+.draft{display:inline-block;background:var(--cond);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px}
+.parties{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.party{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:15px}
+.party .role{font-weight:800;font-size:13px;color:var(--quiet)}
+.party b{display:block;font-size:17px;margin:2px 0 6px}
+.party p{margin:0 0 4px}
+.blank{color:var(--cond);font-weight:600;border-bottom:1px dashed var(--cond)}
+.doc{max-width:72ch}
+.doc h2{font-size:clamp(20px,2.1vw,24px);font-weight:800;line-height:1.2;margin:34px 0 8px}
+.doc h2:first-child{margin-top:0}
+.doc ol{padding-left:0;list-style:none;counter-reset:c;margin:0}
+.doc ol>li{counter-increment:c;display:grid;grid-template-columns:3.2em minmax(0,1fr);margin-bottom:8px}
+.doc ol>li::before{content:attr(data-n);font-weight:600;color:var(--quiet)}
+.doc ul{padding-left:20px;margin:6px 0}
+.doc p{margin:0 0 10px}
+.sched{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:10px}
+.sched dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);margin:0}
+.sched dt,.sched dd{padding:8px 0;border-top:1px solid var(--line);margin:0}
+.sched dt{color:var(--quiet);font-size:14px;padding-right:14px}
+.sched dt:first-of-type,.sched dd:first-of-type{border-top:0}
+.scroll{overflow-x:auto}
+.sched table{width:100%;border-collapse:collapse;font-size:15px}
+.sched th{text-align:left;font-size:13px;color:var(--quiet);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--ink)}
+.sched td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:12px}
+.sign div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:15px}
+.sign p{margin:0;padding:16px 0 4px;border-bottom:1px solid var(--ink);color:var(--quiet)}
+.sign p:first-of-type{padding-top:6px}
+.note{border-left:4px solid var(--cond);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:15px;max-width:78ch;margin:0}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.parties,.sign{grid-template-columns:minmax(0,1fr)}.sched dl{grid-template-columns:minmax(0,1fr)}.sched dd{border-top:0;padding-top:0}.doc ol>li{grid-template-columns:2.6em minmax(0,1fr)}}
+</style>
+
+<header class="band top">
+  <div class="wrap head">
+    <div>
+      <span class="draft">Shorter version: for organisations without members-only streams</span>
+      <h1>Data processing agreement (shorter version)</h1>
+      <p class="lede">The written contract UK GDPR Article 28 requires between an organisation that streams through the RTMP Web Player and the person who runs it. For organisations whose streams anyone can watch, such as a church’s services.</p>
+    </div>
+    <div class="parties">
+      <div class="party">
+        <span class="role">The controller</span>
+        <b>The Organisation</b>
+        <p><span class="blank">Organisation name</span></p>
+        <p><span class="blank">Address</span></p>
+        <p>Contact: <span class="blank">name and email</span></p>
+      </div>
+      <div class="party">
+        <span class="role">The processor</span>
+        <b>The Operator</b>
+        <p>Ross Mackenzie, who runs stream.rossmackenzie.co.uk ("the Site")</p>
+        <p>Contact: info@rossmackenzie.co.uk</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap"><article class="doc">
+
+<h2>1. What this agreement covers</h2>
+<ol>
+  <li data-n="1.1">The Organisation streams its services and events through the Site. In doing so, the Operator handles personal information about the Organisation's viewers on the Organisation's behalf.</li>
+  <li data-n="1.2">For that information, the Organisation is the controller and the Operator is the processor, as UK GDPR uses those words. Schedule 1 sets out what is processed, about whom, why, and for how long.</li>
+  <li data-n="1.3">This agreement covers data protection only. It sits alongside any other arrangement between the parties, and wins if the two ever conflict on data protection.</li>
+  <li data-n="1.4">The Operator's own use of administrators' sign-in details, and of connected YouTube and Facebook accounts, isn't covered: for those, the Operator is the controller, as set out in the Site's privacy policy.</li>
+</ol>
+
+<h2>2. Instructions</h2>
+<ol>
+  <li data-n="2.1">The Operator processes the information only on the Organisation's documented instructions, including for transfers outside the UK, unless the law requires otherwise; in that case the Operator tells the Organisation first, unless the law forbids it.</li>
+  <li data-n="2.2">The settings the Organisation chooses in the Site's dashboard (for example its channels, outputs and blocked countries) and this agreement are its instructions.</li>
+  <li data-n="2.3">If the Operator thinks an instruction breaks data protection law, it tells the Organisation straight away.</li>
+</ol>
+
+<h2>3. Confidentiality and security</h2>
+<ol>
+  <li data-n="3.1">Anyone the Operator allows to handle the information is bound to keep it confidential.</li>
+  <li data-n="3.2">The Operator keeps the security measures in Schedule 2, and keeps them suited to the risk as the Site changes (UK GDPR Article 32).</li>
+</ol>
+
+<h2>4. Sub-processors</h2>
+<ol>
+  <li data-n="4.1">The Organisation agrees to the Operator using the sub-processors in Schedule 3.</li>
+  <li data-n="4.2">The Operator tells the Organisation by email at least 30 days before adding or replacing one. The Organisation can object within that time; if the parties can't agree, the Organisation can end this agreement.</li>
+  <li data-n="4.3">The Operator uses only sub-processors whose terms give the information the same protection as this agreement, and remains responsible to the Organisation for them.</li>
+</ol>
+
+<h2>5. Helping the Organisation</h2>
+<ol>
+  <li data-n="5.1">Requests from people about their information (to see, correct or delete it, or object) are for the Organisation to answer. The Operator passes on any it receives within 5 working days, and helps the Organisation answer them, for example by finding or deleting a viewer's rows.</li>
+  <li data-n="5.2">The Operator helps the Organisation with its own duties on security, breach notification and data protection impact assessments, as far as the Operator's part allows.</li>
+</ol>
+
+<h2>6. Personal data breaches</h2>
+<ol>
+  <li data-n="6.1">If the Operator becomes aware of a breach affecting the information, it tells the Organisation without undue delay, and in any case within 48 hours, with what is known: what happened, what information and how many people are affected, likely consequences, and what is being done.</li>
+  <li data-n="6.2">Deciding whether to report the breach to the ICO, and to tell the people affected, is for the Organisation. The Operator gives it the information it needs to do so within its 72 hours.</li>
+</ol>
+
+<h2>7. Transfers outside the UK</h2>
+<ol>
+  <li data-n="7.1">The Operator transfers information outside the UK only through the sub-processors in Schedule 3, and only with a safeguard UK law recognises, such as the UK Extension to the EU-U.S. Data Privacy Framework.</li>
+</ol>
+
+<h2>8. When the agreement ends</h2>
+<ol>
+  <li data-n="8.1">This agreement lasts as long as the Organisation has channels on the Site.</li>
+  <li data-n="8.2">When it ends, the Operator gives the Organisation the chance to export its viewer statistics (CSV, Excel or PDF from the Stats page), then deletes the Organisation's information within 30 days, unless the law requires it to be kept. Backups are overwritten in their normal cycle.</li>
+</ol>
+
+<h2>9. Showing compliance</h2>
+<ol>
+  <li data-n="9.1">The Operator gives the Organisation the information it reasonably needs to show this agreement is being kept, including the Site's record of processing for the Organisation's information, and answers reasonable questions or an audit arranged with reasonable notice.</li>
+</ol>
+
+<h2>10. The Organisation's part</h2>
+<ol>
+  <li data-n="10.1">The Organisation makes sure it has a lawful basis for the processing (usually its legitimate interests, as set out in the shorter legitimate interests assessment), and tells its viewers about it, for example by linking to the Site's privacy policy.</li>
+  <li data-n="10.2">The Organisation pays the ICO data protection fee, or is exempt from it.</li>
+  <li data-n="10.3">If the Organisation later wants members-only streams (Signed Tokens), the parties first sign the full version of this agreement.</li>
+</ol>
+
+<h2>11. General</h2>
+<ol>
+  <li data-n="11.1">Each party is responsible for its own failures to keep this agreement and data protection law.</li>
+  <li data-n="11.2">Changes to this agreement must be agreed in writing; email is enough.</li>
+  <li data-n="11.3">This agreement is governed by the law of Scotland, and the Scottish courts decide any dispute.</li>
+</ol>
+
+<h2>Schedule 1: The processing</h2>
+<div class="sched">
+  <dl>
+    <dt>Subject and duration</dt><dd>Live streaming of the Organisation's services and events through the Site, for as long as this agreement lasts.</dd>
+    <dt>Purposes</dt><dd>Viewer statistics for the Organisation, and country restrictions where the Organisation turns them on.</dd>
+    <dt>People</dt><dd>Viewers of the Organisation's streams.</dd>
+    <dt>Personal data</dt><dd>IP address; country, region and city worked out from it; device type; when viewing started and was last seen. Country at the moment of connecting, where streams are restricted by country (checked, not saved).</dd>
+    <dt>Special category data</dt><dd>None.</dd>
+    <dt>Retention</dt><dd>IP addresses shortened after 30 days and deleted after 13 months. Other viewer details kept until the Organisation deletes them on the Stats page, or this agreement ends.</dd>
+  </dl>
+</div>
+
+<h2>Schedule 2: Security measures</h2>
+<div class="sched">
+  <ul>
+    <li>Information stored only on the Operator's server; HTTPS for every connection.</li>
+    <li>Viewer statistics visible only to the Organisation's signed-in administrators; each account's channels and data kept separate.</li>
+    <li>Administrator sign-in through Auth0; passwords never seen or stored by the Operator.</li>
+    <li>Location looked up on the Operator's own server, so IP addresses aren't sent to anyone for it.</li>
+    <li>No cookies or browser storage for viewers.</li>
+    <li>Connected-account credentials encrypted at rest.</li>
+    <li>Software kept up to date; access to the server limited to the Operator.</li>
+  </ul>
+</div>
+
+<h2>Schedule 3: Sub-processors</h2>
+<div class="sched"><div class="scroll">
+  <table>
+    <thead><tr><th>Sub-processor</th><th>What it does</th><th>Where</th><th>Safeguard</th></tr></thead>
+    <tbody>
+      <tr><td>Cloudflare, Inc.</td><td>Delivers the Site and streams to viewers</td><td>Worldwide, including the US</td><td>UK Extension to the EU-U.S. Data Privacy Framework; standard clauses as a fallback</td></tr>
+      <tr><td>Google LLC (Gmail)</td><td>Holds emails about rights requests or complaints, only when one is received</td><td>US</td><td>UK Extension to the EU-U.S. Data Privacy Framework</td></tr>
+    </tbody>
+  </table>
+</div></div>
+
+<h2>Signed</h2>
+<div class="sign">
+  <div><b>For the Organisation</b><p>Name</p><p>Role</p><p>Signature</p><p>Date</p></div>
+  <div><b>The Operator</b><p>Ross Mackenzie</p><p>Operator, stream.rossmackenzie.co.uk</p><p>Signature</p><p>Date</p></div>
+</div>
+
+  </article></div>
+</main>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="note"><b>Using this version.</b> For organisations whose streams anyone can watch. Fill in the organisation's name, address and contact, and both parties sign. Keep the signed copy in the private repo. An organisation that uses members-only streams signs the full version instead. This is a plain-language template, not legal advice.</p>
+  </div>
+</section>
