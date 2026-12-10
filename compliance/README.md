@@ -9,8 +9,8 @@ Open each file in a browser.
 | File | What it is | Status |
 |---|---|---|
 | `uk-gdpr-check.html` | The UK GDPR check: findings and what's been ticked off | Working list |
-| `legitimate-interests-assessment.html` | Legitimate interests assessment (Art. 6(1)(f)) for viewer statistics, Signed Tokens access checks and watermarks | Signed 10 December 2026; Smithton Church to agree; review December 2027 |
-| `record-of-processing.html` | Record of processing activities (Art. 30) | Draft: complaint email retention to confirm |
+| `legitimate-interests-assessment.html` | Legitimate interests assessment (Art. 6(1)(f)) for viewer statistics, Signed Tokens access checks and watermarks | Signed 10 December 2026; Smithton Church to agree to the viewer statistics section; review December 2027 |
+| `record-of-processing.html` | Record of processing activities (Art. 30) | Final; add the ICO number when it arrives |
 | `data-processing-agreement-template.html` | Data processing agreement (Art. 28) template for Smithton Church and clubs | Agreed; sign with each organisation and keep signed copies in `signed/` |
 
 The public policies (privacy policy, deleting your data) live in the main repo
