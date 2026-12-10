@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smithton Church Assessment</title>
+<meta name="claude:search" content="A short legitimate interests assessment under UK GDPR for a church's livestream viewer statistics. It runs the three-part test (purpose, necessity, balance) for counting viewers, lists the safeguards and how people can object, and has a sign-off for the church and the person who runs the streaming site. Laid out as a one-page record with a pass grid at the top.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a short record for the church to agree to, same family as the full assessment
+   IDEA a one-page record sheet: the three tests as a grid, then the reasoning
+   PICTURE grid of the three tests for viewer statistics, each with its verdict
+   COLOUR land #fbfbf2 ground, ink #13242e, sea #bfe3ee band, pass green, condition brown
+   TYPE Overpass 800 + Overpass
+   LAYOUT laptop: title and conclusion left, test grid right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--quiet:light-dark(#4d5f68,#9fb2ba);--sea:light-dark(#bfe3ee,#16323e);--line:light-dark(#d9dccd,#24404c);--pass:light-dark(#1e7a46,#6fd39a);--cond:light-dark(#a8551b,#e08a4c);--panel:light-dark(#ffffff,#112631)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.top{background:var(--sea);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font-weight:800;font-size:clamp(34px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0 0 6px}
+h3{font-size:17px;margin:22px 0 6px}
+.lede{font-size:18px;max-width:58ch;margin:0 0 14px}
+.meta{font-size:14px;color:var(--quiet);margin:0;max-width:60ch}
+.grid{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.grid table{width:100%;border-collapse:collapse;font-size:14px}
+.grid th{text-align:left;font-weight:600;color:var(--quiet);font-size:13px;padding:6px 6px 8px;border-bottom:2px solid var(--ink)}
+.grid td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.grid td:first-child{font-weight:600}
+.v{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.v::before{content:"\2713";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px}
+.v.p{color:var(--pass)}.v.p::before{background:var(--pass)}
+.v.c{color:var(--cond)}.v.c::before{content:"!";background:var(--cond)}
+.grid .key{font-size:13px;color:var(--quiet);margin:10px 0 0}
+.act{border-top:1px solid var(--line)}
+.act .wrap{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.act .side p{color:var(--quiet);font-size:14px;margin:0 0 10px}
+.act .side .data{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.act h3:first-child{margin-top:0}
+.act p{margin:0 0 10px;max-width:68ch}
+.act ul{margin:0 0 10px;padding-left:20px;max-width:66ch}
+.verdict{display:block;margin-top:14px;padding:12px 16px;border-radius:0 10px 10px 0;background:var(--panel);border-left:4px solid var(--pass);max-width:68ch}
+.verdict.c{border-left-color:var(--cond)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.two ul{padding-left:20px;margin:0}
+.two li{margin-bottom:6px}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin-top:14px}
+.sign div{border-bottom:1px solid var(--ink);padding:22px 0 4px;font-size:14px;color:var(--quiet)}
+.note{border-left:4px solid var(--cond);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;max-width:78ch;font-size:15px;margin:0}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.first,.two,.act .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band top">
+  <div class="wrap first">
+    <div>
+      <h1>Legitimate interests assessment: Smithton Church</h1>
+      <p class="lede">Smithton Church can rely on its legitimate interests (UK GDPR Art. 6(1)(f)) to collect basic viewer statistics for its livestreams.</p>
+      <p class="meta">For the church's livestreams on stream.rossmackenzie.co.uk. Smithton Church is the controller of its viewers' information; Ross Mackenzie runs the streaming site and handles it on the church's behalf. Prepared 10 December 2026; review by December 2027.</p>
+    </div>
+    <aside class="grid" aria-label="Three-part test results">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Test</th><th>Question</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Purpose</td><td>Is there a genuine reason?</td><td><span class="v p">Pass</span></td></tr>
+            <tr><td>Necessity</td><td>Is the information needed for it?</td><td><span class="v p">Pass</span></td></tr>
+            <tr><td>Balance</td><td>Do viewers' interests come first?</td><td><span class="v p">Pass</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="key">What's collected: IP address (shortened after 30 days, deleted after 13 months), country, region and city, phone or computer, and when someone started and stopped watching. No names, emails or cookies.</p>
+    </aside>
+  </div>
+</header>
+
+<section class="band act">
+  <div class="wrap" style="display:block;max-width:820px">
+    <h3>Purpose</h3>
+    <p>The church wants to know how many people watch each service online, roughly where from and on what kind of device. This helps it plan its streaming, see whether it's reaching people who can't attend in person, and notice problems such as a sudden drop in viewers. The statistics are only seen by the church's own administrators.</p>
+    <h3>Necessity</h3>
+    <p>To count viewers accurately, the system needs to recognise the same person reconnecting during one service, or every dropped connection would count twice. The IP address does this without cookies or anyone signing in. Location and device type are worked out once, on the streaming site's own server. Less intrusive choices were made wherever they work:</p>
+    <ul>
+      <li>No cookies or anything stored in viewers' browsers.</li>
+      <li>No names or contact details asked for.</li>
+      <li>IP addresses shortened after 30 days and deleted after 13 months.</li>
+    </ul>
+    <h3>Balance</h3>
+    <p>People would reasonably expect a website to count its audience. The information is low in sensitivity, is never used for advertising, isn't sold, and isn't shared beyond the companies that deliver the site (named in the privacy policy). Services may be watched by children or vulnerable people, but nothing is collected that identifies anyone by name. City-level location is kept for year-on-year comparison; this is explained in the privacy policy, and it no longer links to a connection once the IP address is deleted.</p>
+    <span class="verdict"><b>Conclusion:</b> legitimate interests applies. Anyone can object by contacting the church or emailing info@rossmackenzie.co.uk; their viewing records can then be deleted from the Stats page.</span>
+  </div>
+</section>
+
+<section class="band act">
+  <div class="wrap" style="display:block;max-width:820px">
+    <h2>Agreed</h2>
+    <div class="sign"><div>For Smithton Church: name and role</div><div>Date</div></div>
+    <div class="sign"><div>Prepared by: <b style="color:var(--ink)">Ross Mackenzie</b></div><div>Date: <b style="color:var(--ink)">10 December 2026</b></div></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="note"><b>Legal advice disclaimer.</b> This assessment is informational, based on the UK GDPR text and ICO guidance on legitimate interests. It does not constitute legal advice.</p>
+  </div>
+</section>
