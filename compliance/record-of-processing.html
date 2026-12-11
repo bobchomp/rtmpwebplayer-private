@@ -10,7 +10,7 @@
 <style>
 /* VOICE work: a register kept on file, matching the GDPR check and assessment pages
    IDEA a surveyor's register: an overview grid, then one numbered entry per activity
-   PICTURE overview grid of the five activities: role, basis, retention
+   PICTURE overview grid of the six activities: role, basis, retention
    COLOUR land #fbfbf2 ground, ink #13242e, sea #bfe3ee band, brown for draft notes
    TYPE Overpass 800 + Overpass
    LAYOUT laptop: title left, controller details right, grid full width below; phone: stacked */
@@ -65,7 +65,7 @@ h2{font-weight:800;font-size:clamp(21px,2.2vw,26px);line-height:1.15;margin:0}
       </div>
       <div class="ctl">
         <dl>
-          <dt>Kept by</dt><dd>Ross Mackenzie, operator of stream.rossmackenzie.co.uk: controller for entries 3 to 5, processor for entries 1 and 2</dd>
+          <dt>Kept by</dt><dd>Ross Mackenzie, operator of stream.rossmackenzie.co.uk: controller for entries 3 to 6, processor for entries 1 and 2</dd>
           <dt>Contact</dt><dd>info@rossmackenzie.co.uk</dd>
           <dt>Data protection officer</dt><dd>None (not required at this scale)</dd>
           <dt>Last reviewed</dt><dd>10 December 2026</dd>
@@ -129,16 +129,16 @@ const entries = [
     ],
   },
   {
-    name: 'Administrator accounts', role: 'Controller', basis: 'Contract', kept: 'Sign-in: 7 days. Account: while active',
+    name: 'Administrator accounts', role: 'Controller', basis: 'Contract', kept: 'Sign-in: 7 days. Account: until deleted',
     rows: [
-      ['Purpose', 'Letting authorised administrators sign in and keeping each account\'s channels and data separate.'],
-      ['People', 'Administrators of channels on the Site.'],
-      ['Personal data', 'Email address; sign-in session.'],
+      ['Purpose', 'Letting authorised administrators sign in, keeping each account\'s channels and data separate, and letting the site admins manage accounts in the admin panel.'],
+      ['People', 'Administrators of channels on the Site, including members of organisations that share channels.'],
+      ['Personal data', 'Email address; name; organisation name; which features the organisation can use; whether the account can sign in; notes kept by site admins; when the account was added and last signed in; sign-in session; their Auth0 login (whether the email is verified).'],
       ['Lawful basis', 'Performance of a contract, Art. 6(1)(b).'],
-      ['Recipients', 'Auth0 (Okta), which handles sign-in.'],
+      ['Recipients', 'Auth0 (Okta), which handles sign-in, holds their login and can email them a set-password link. The site admins (ADMIN_ACCOUNT).'],
       ['Transfers outside the UK', 'United States, through Auth0: UK Extension to the EU-U.S. Data Privacy Framework, under Okta\'s entry (Active, checked 10 December 2026), with standard clauses as a fallback.'],
-      ['Retention', 'Sign-in sessions expire after 7 days. The account is kept while the administrator uses the Site.'],
-      ['Security', 'Passwords handled only by Auth0, never seen by us; session cookie is httpOnly, secure and sameSite.'],
+      ['Retention', 'Sign-in sessions expire after 7 days. The account is kept until a site admin deletes it; its Auth0 login is deleted too only if the admin chooses, since the live site and dev share it.'],
+      ['Security', 'Passwords handled only by Auth0, never stored by us (a password set in the admin panel goes straight to Auth0); session cookie is httpOnly, secure and sameSite; disabling an account signs it out at once; the admin panel is limited to the site admins.'],
     ],
   },
   {
@@ -152,6 +152,19 @@ const entries = [
       ['Transfers outside the UK', 'United States, through Google and Meta, under their own terms and safeguards.'],
       ['Retention', 'Credentials deleted when the output is disconnected. Broadcast view counts kept until deleted on the Stats page.'],
       ['Security', 'Credentials stored only on our server, encrypted (AES-256-GCM), and never sent to any browser.'],
+    ],
+  },
+  {
+    name: 'Activity log', role: 'Controller', basis: 'Legitimate interests', kept: '12 months',
+    rows: [
+      ['Purpose', 'Keeping accounts secure and showing who did what: sign-ins, refused sign-ins, and every change a site admin makes, including viewing a dashboard as its user.'],
+      ['People', 'Administrators and site admins; anyone who tries to sign in, including people without an account.'],
+      ['Personal data', 'Email address of who acted and who it was about; what happened; when; details such as the reason a sign-in was refused or what was changed.'],
+      ['Lawful basis', 'Our legitimate interests in security and accountability, Art. 6(1)(f). The log holds no more than the email addresses and actions involved, and is only seen by the site admins.'],
+      ['Recipients', 'The site admins, in the admin panel. Not shared.'],
+      ['Transfers outside the UK', 'None: kept on our own server.'],
+      ['Retention', '12 months, then deleted automatically.'],
+      ['Security', 'Stored only on our server; visible only in the admin panel.'],
     ],
   },
   {
